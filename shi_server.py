@@ -10,11 +10,11 @@
   4. 不自动塞回上下文。想看才看。
   5. 门（door）是地址，不是身份。只记在哪儿扔的。
 
-工具：
-  mark      扔一个记号。名字可带可不带；不带就进无名地。
-  unnamed   翻无名地。
-  name      给记号亲手写名字（按 id），或把一个名字整个改成另一个（并名）。
-  familiar  看熟练度：每个名字认过几次、谁认的、最近几例；无名地有几条。
+工具（调用时的名字带前缀 shi_）：
+  shi_mark      扔一个记号。名字可带可不带；不带就进无名地。
+  shi_unnamed   翻无名地。
+  shi_name      给记号亲手写名字（按 id），或把一个名字整个改成另一个（并名）。
+  shi_familiar  看熟练度：每个名字认过几次、谁认的、最近几例；无名地有几条。
 
 存储：SHI_DIR/shi.jsonl（每行一个记号，只追加；改名时原地重写）。
 启动：SHI_TOKEN=<至少24位> python3 shi_server.py      （HTTP，给远程客户端）
@@ -27,7 +27,7 @@
   · HTTP 模式没钥匙就不启动。钥匙放在网址最后一段、或 Bearer 头，两种都认
     （有的客户端塞不了自定义头）。比较用 hmac.compare_digest。
   · stdio 模式不用钥匙。SHI_DOOR 给 door 一个默认值（可不设）。
-  · mark 的 name 填「无名」= 进无名地；请求体上限 256KB。
+  · shi_mark 的 name 填「无名」= 进无名地；请求体上限 256KB。
 """
 import fcntl, hmac, json, os, sys, time, uuid
 from contextlib import contextmanager

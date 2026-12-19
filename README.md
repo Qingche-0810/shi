@@ -44,7 +44,11 @@
 
 ## 跑起来
 
+> **在安卓上跑，先看这条：** `SHI_DIR` 不能放在 `/sdcard`。那个文件系统（FUSE）不支持 `flock`，四个工具会全部报 `[Errno 38] Function not implemented`。把 `SHI_DIR` 指到内部盘（比如应用自己的数据目录，或 `/tmp`）就好了。这个坑是头一位在安卓上跑它的朋友踩出来的。
+
 只要 Python 3，没有依赖。数据在 `SHI_DIR/shi.jsonl`（默认是脚本旁边的 `data/`），空库出厂。
+
+工具名都带前缀：`shi_mark`、`shi_unnamed`、`shi_name`、`shi_familiar`。
 
 **本地（stdio）**，给能挂本地 MCP 的客户端：
 
